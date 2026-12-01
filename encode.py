@@ -7,13 +7,14 @@ ass = sys.argv[4] if len(sys.argv) > 4 else None
 W, H = 1080, 1920
 jpg_first = os.path.join(src, "k_0001.jpg")
 frame_pattern = os.path.join(src, "k_%04d.jpg" if os.path.exists(jpg_first) else "k_%04d.png")
-fc = (f"[0:v]scale={W}:{H}:flags=lanczos,format=rgb24,split=3[a][b][c];"
+# grade tuned to the references: mean luma ~0.33, deep blacks, saturation ~0.45
+fc = (f"[0:v]scale={W}:{H}:flags=lanczos,format=rgb24,eq=gamma=1.25:saturation=2.05:brightness=-0.01,split=3[a][b][c];"
       "[c]gblur=sigma=1.6[soft];"
       "[b]lutyuv=y='if(gt(val,170),val,0)',gblur=sigma=24[glow];"
       "[a][soft]blend=all_mode=normal:all_opacity=0.30[s1];"
-      "[s1][glow]blend=all_mode=screen:all_opacity=0.40[s2];"
-      "[s2]vignette=angle=PI/8.0,eq=brightness=0.02:gamma=1.02[s3];"
-      "[s3]noise=alls=6:allf=t+u,unsharp=5:5:0.4[v]")
+      "[s1][glow]blend=all_mode=screen:all_opacity=0.34[s2];"
+      "[s2]vignette=angle=PI/8.0[s3];"
+      "[s3]noise=alls=6:allf=t+u,unsharp=5:5:0.45[v]")
 maps = "[v]"
 if ass and os.path.exists(ass):
     fc += f";[v]ass={os.path.abspath(ass)}[v2]"

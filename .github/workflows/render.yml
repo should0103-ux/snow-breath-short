@@ -1,4 +1,4 @@
-name: render-new-house-short
+name: render-snow-breath
 
 on:
   push:
@@ -21,7 +21,7 @@ env:
   WIDTH: ${{ github.event.inputs.width || '540' }}
   SAMPLES: ${{ github.event.inputs.samples || '16' }}
   FPS: "30"
-  NFRAMES: "1004"
+  NFRAMES: "862"
 
 jobs:
   setup:
